@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAFMAXY CHRISTMAS AND NEW YEAR</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+      radial-gradient(circle at 20% 20%, #123a6b 0%, transparent 45%),
+      radial-gradient(circle at 80% 10%, #4a1a5c 0%, transparent 40%),
+      linear-gradient(160deg, #020617 0%, #0b1b3a 45%, #1b0f38 100%);
+    color: #ffffff;
+    text-align: center;
+  }
+  #fireworks { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .wrap { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+
+  .kicker {
+    letter-spacing: 6px;
+    font-size: clamp(11px, 1.5vw, 16px);
+    color: #ffd86b;
+    text-shadow: 0 0 12px rgba(255,216,107,.7);
+    margin-bottom: 8px;
+    animation: pulse 2s infinite;
+  }
+  .title {
+    font-size: clamp(26px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ff3b3b, #ffd86b, #4ade80, #60a5fa, #f472b6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,.25));
+    margin: 0;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  .subtitle {
+    margin-top: 10px;
+    font-size: clamp(14px, 2vw, 22px);
+    color: #e6f0ff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .santa-row { display: flex; align-items: flex-end; justify-content: center; gap: 22px; margin: 14px 0 6px; }
+  .santa { width: clamp(130px, 20vw, 230px); height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); animation: bob 2.6s ease-in-out infinite; }
+  .sack { width: clamp(70px, 10vw, 120px); animation: bob 3.1s ease-in-out infinite reverse; }
+
+  .panels { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .panel {
+    min-width: 240px;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 0 25px rgba(255,255,255,.05);
+    backdrop-filter: blur(6px);
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: 4px; color: #ffd86b; text-transform: uppercase; }
+  .digits { display: flex; gap: 12px; justify-content: center; }
+  .box { min-width: 62px; }
+  .num { font-size: clamp(30px, 5vw, 52px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .lbl { font-size: 10px; letter-spacing: 3px; color: #b9c8e6; margin-top: 6px; text-transform: uppercase; }
+  .status { margin-top: 10px; font-weight: 800; letter-spacing: 2px; color: #4ade80; text-transform: uppercase; min-height: 18px; }
+
+  .balloon { position: fixed; bottom: -160px; width: 54px; height: 70px; border-radius: 50% 50% 45% 45%; z-index: 2; animation: floatUp linear infinite; opacity: .85; }
+  .balloon::after { content: ""; position: absolute; bottom: -46px; left: 50%; width: 1px; height: 46px; background: rgba(255,255,255,.5); }
+  .balloon::before { content: ""; position: absolute; bottom: -8px; left: 50%; width: 10px; height: 12px; background: inherit; clip-path: polygon(50% 100%, 0 0, 100% 0); transform: translateX(-50%); }
+
+  #paused {
+    display: none;
+    position: fixed; inset: 0; z-index: 10;
+    align-items: center; justify-content: center;
+    background: rgba(2,6,23,.88);
+    text-align: center; padding: 24px;
+  }
+  #paused .big {
+    font-size: clamp(28px, 6vw, 76px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ffd86b;
+    text-shadow: 0 0 30px rgba(255,216,107,.55);
+  }
+  #paused .small { margin-top: 14px; font-size: clamp(14px, 2vw, 22px); letter-spacing: 3px; color: #e6f0ff; text-transform: uppercase; }
+
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+  @keyframes glow { from { filter: drop-shadow(0 0 10px rgba(255,255,255,.18)); } to { filter: drop-shadow(0 0 26px rgba(255,216,107,.5)); } }
+  @keyframes pulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+  @keyframes floatUp { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(calc(-100vh - 220px)) rotate(8deg); } }
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+
+<div class="wrap" id="main">
+  <div class="kicker">CHITEKEDZA BARRACKS HIGH SCHOOL</div>
+  <h1 class="title">TAFMAXY WISHES YOU A HAPPY HOLY CHRISTMAS AND A BRIGHT AND BLESSED NEW YEAR</h1>
+  <div class="subtitle">THE COUNTDOWN IS RUNNING</div>
+
+  <div class="santa-row">
+    <svg class="santa" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" aria-label="Father Christmas">
+      <ellipse cx="110" cy="222" rx="74" ry="10" fill="rgba(0,0,0,.35)"/>
+      <path d="M55 215 Q48 148 110 146 Q172 148 165 215 Z" fill="#d6122b" stroke="#8b0a1c" stroke-width="4"/>
+      <rect x="74" y="206" width="26" height="26" rx="8" fill="#3b1a10"/>
+      <rect x="120" y="206" width="26" height="26" rx="8" fill="#3b1a10"/>
+      <circle cx="110" cy="104" r="52" fill="#f6c9a0" stroke="#c98d63" stroke-width="3"/>
+      <path d="M58 104 Q52 176 110 176 Q168 176 162 104 Q148 136 110 136 Q72 136 58 104 Z" fill="#ffffff"/>
+      <circle cx="110" cy="158" r="16" fill="#ffffff"/>
+      <circle cx="92" cy="98" r="6" fill="#1b1b1b"/>
+      <circle cx="128" cy="98" r="6" fill="#1b1b1b"/>
+      <circle cx="110" cy="118" r="9" fill="#e38b6a"/>
+      <path d="M110 52 Q92 82 110 92 Q128 82 110 52 Z" fill="#ffffff"/>
+      <path d="M56 76 Q110 18 164 76 Q150 68 110 62 Q70 68 56 76 Z" fill="#d6122b" stroke="#8b0a1c" stroke-width="3"/>
+      <circle cx="164" cy="74" r="15" fill="#ffffff"/>
+      <rect x="60" y="68" width="100" height="14" rx="7" fill="#ffffff"/>
+      <path d="M62 150 Q34 138 28 166 Q34 190 62 180 Z" fill="#d6122b" stroke="#8b0a1c" stroke-width="3"/>
+      <circle cx="26" cy="168" r="12" fill="#ffffff"/>
+      <path d="M158 150 Q186 138 192 166 Q186 190 158 180 Z" fill="#d6122b" stroke="#8b0a1c" stroke-width="3"/>
+      <circle cx="194" cy="168" r="12" fill="#ffffff"/>
+    </svg>
+
+    <svg class="sack" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-label="Gift sack">
+      <path d="M34 46 Q60 22 86 46 Q104 70 100 132 Q60 150 20 132 Q16 70 34 46 Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/>
+      <path d="M38 46 Q60 34 82 46" fill="none" stroke="#ffd86b" stroke-width="6" stroke-linecap="round"/>
+      <rect x="42" y="84" width="36" height="28" rx="4" fill="#22c55e"/>
+      <rect x="42" y="94" width="36" height="6" fill="#ffd86b"/>
+      <rect x="56" y="84" width="8" height="28" fill="#ffd86b"/>
+      <circle cx="30" cy="122" r="9" fill="#f472b6"/>
+      <circle cx="92" cy="118" r="8" fill="#60a5fa"/>
+    </svg>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h2>CHRISTMAS 25 DECEMBER 2026</h2>
+      <div class="digits">
+        <div class="box"><div class="num" id="cd">00</div><div class="lbl">DAYS</div></div>
+        <div class="box"><div class="num" id="cm">00</div><div class="lbl">MINUTES</div></div>
+        <div class="box"><div class="num" id="cs">00</div><div class="lbl">SECONDS</div></div>
+      </div>
+      <div class="status" id="cstatus">WAITING</div>
+    </div>
+    <div class="panel">
+      <h2>NEW YEAR 01 JANUARY 2027</h2>
+      <div class="digits">
+        <div class="box"><div class="num" id="nd">00</div><div class="lbl">DAYS</div></div>
+        <div class="box"><div class="num" id="nm">00</div><div class="lbl">MINUTES</div></div>
+        <div class="box"><div class="num" id="ns">00</div><div class="lbl">SECONDS</div></div>
+      </div>
+      <div class="status" id="nstatus">WAITING</div>
+    </div>
+  </div>
+</div>
+
+<div id="paused">
+  <div>
+    <div class="big">TAFMAXY PAUSED THE EVENT</div>
+    <div class="small">HAPPY HOLY CHRISTMAS AND A BLESSED NEW YEAR TO YOU ALL</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CHRISTMAS = new Date(2026, 11, 25, 0, 0, 0).getTime();
+  var NEW_YEAR  = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  var AFTER_NEW_YEAR = new Date(2027, 0, 2, 0, 0, 0).getTime();
+
+  function two(n) { return String(n).padStart(2, "0"); }
+
+  function setPanel(prefix, target, now, arrivedLabel) {
+    var diff = target - now;
+    var reached = now >= target;
+    var d = reached ? 0 : Math.floor(diff / 86400000);
+    var m = reached ? 0 : Math.floor((diff % 86400000) / 60000);
+    var s = reached ? 0 : Math.floor((diff % 60000) / 1000);
+    document.getElementById(prefix + "d").textContent = two(d);
+    document.getElementById(prefix + "m").textContent = two(m);
+    document.getElementById(prefix + "s").textContent = two(s);
+    document.getElementById(prefix + "status").textContent = reached ? arrivedLabel : "COUNTING DOWN";
+  }
+
+  function tick() {
+    var now = Date.now();
+    if (now >= AFTER_NEW_YEAR) {
+      document.getElementById("main").style.display = "none";
+      document.getElementById("paused").style.display = "flex";
+      return;
+    }
+    setPanel("c", CHRISTMAS, now, "MERRY CHRISTMAS - TIME STOPPED");
+    setPanel("n", NEW_YEAR, now, "HAPPY NEW YEAR - TIME STOPPED");
+    if (now >= NEW_YEAR) {
+      document.querySelector(".subtitle").textContent = "HAPPY NEW YEAR";
+    } else if (now >= CHRISTMAS) {
+      document.querySelector(".subtitle").textContent = "MERRY CHRISTMAS";
+    }
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // Balloons
+  var colors = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6", "#eab308"];
+  for (var i = 0; i < 12; i++) {
+    var b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = (4 + Math.random() * 92) + "%";
+    b.style.background = colors[i % colors.length];
+    b.style.animationDuration = (11 + Math.random() * 9) + "s";
+    b.style.animationDelay = (-Math.random() * 18) + "s";
+    b.style.transform = "scale(" + (0.7 + Math.random() * 0.6) + ")";
+    document.body.appendChild(b);
+  }
+
+  // Fireworks
+  var canvas = document.getElementById("fireworks");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var palette = ["#ff3b3b", "#ffd86b", "#4ade80", "#60a5fa", "#f472b6", "#ffffff", "#a855f7", "#22d3ee"];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function burst(x, y) {
+    var color = palette[Math.floor(Math.random() * palette.length)];
+    var count = 70 + Math.floor(Math.random() * 50);
+    for (var i = 0; i < count; i++) {
+      var angle = Math.random() * Math.PI * 2;
+      var speed = 1 + Math.random() * 4;
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.008 + Math.random() * 0.012,
+        color: Math.random() < 0.25 ? "#ffffff" : color,
+        size: 1.5 + Math.random() * 2
+      });
+    }
+  }
+
+  function loop() {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(2,6,23,0.20)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = "lighter";
+
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.045;
+      p.vx *= 0.99;
+      p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  setInterval(function () {
+    burst(60 + Math.random() * (window.innerWidth - 120), 50 + Math.random() * (window.innerHeight * 0.65));
+  }, 550);
+
+  setTimeout(function () { burst(window.innerWidth * 0.25, window.innerHeight * 0.3); }, 200);
+  setTimeout(function () { burst(window.innerWidth * 0.75, window.innerHeight * 0.35); }, 600);
+})();
+</script>
+</body>
+</html>
